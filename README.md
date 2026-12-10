@@ -1,13 +1,32 @@
 <p align="center">
-  <b>English</b> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.it.md">Italiano</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pt.md">Português</a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/logo-light.svg">
+    <img alt="Gomoku" src="./docs/assets/logo-dark.svg" width="420">
+  </picture>
 </p>
 
-# GOMOKU
-
-### Think you can beat an AI at the world's oldest strategy game?
+<h3 align="center">Think you can beat a Rust + WebAssembly AI at the world's oldest strategy game?</h3>
+<p align="center">Minimax + alpha-beta pruning compiled to WASM &middot; React 19 PWA &middot; 11 languages &middot; zero signup.</p>
 
 <p align="center">
-  <a href="https://open-gomoku.pages.dev"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F_Play_Now-open--gomoku.pages.dev-black?style=for-the-badge&labelColor=000" alt="Play Now" /></a>
+  <b>English</b> &middot; <a href="README.zh-TW.md">繁體中文</a> &middot; <a href="README.zh-CN.md">简体中文</a> &middot; <a href="README.ja.md">日本語</a> &middot; <a href="README.ko.md">한국어</a> &middot; <a href="README.de.md">Deutsch</a> &middot; <a href="README.es.md">Español</a> &middot; <a href="README.fr.md">Français</a> &middot; <a href="README.it.md">Italiano</a> &middot; <a href="README.nl.md">Nederlands</a> &middot; <a href="README.pt.md">Português</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/tombelieber/gomoku/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/tombelieber/gomoku?style=flat-square&color=D97706&logo=github&logoColor=white&label=Stars"></a>
+  <a href="./engine"><img alt="Rust + WASM" src="https://img.shields.io/badge/Rust-WebAssembly-DEA584?style=flat-square&logo=rust&logoColor=000"></a>
+  <a href="./web"><img alt="React 19 + TypeScript" src="https://img.shields.io/badge/React%2019-TypeScript-3178C6?style=flat-square&logo=react&logoColor=white"></a>
+  <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-E3B341?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="https://open-gomoku.pages.dev"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F%20Play%20Now-open--gomoku.pages.dev-D97706?style=for-the-badge&labelColor=18181B" alt="Play Now" /></a>
+  <a href="https://x.com/Tangwingho"><img alt="Follow @Tangwingho on X" src="https://img.shields.io/badge/X%20%40Tangwingho-000000?style=for-the-badge&logo=x&logoColor=white"></a>
+  <a href="https://www.threads.com/@tomtang3.ai"><img alt="Follow @tomtang3.ai on Threads" src="https://img.shields.io/badge/Threads%20%40tomtang3.ai-101010?style=for-the-badge&logo=threads&logoColor=white"></a>
+</p>
+
+<p align="center">
+  &#11088; <em>Star this repo if the Master AI beat you (or if you somehow beat it).</em>
 </p>
 
 <div align="center">
@@ -98,11 +117,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [ARCHITECTURE.md](docs/ARCHITECTURE.m
 ---
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Rust-WASM-orange?logo=rust" alt="Rust WASM" />
-  <img src="https://img.shields.io/badge/React_19-TypeScript-blue?logo=react" alt="React 19" />
-  <img src="https://img.shields.io/badge/License-MIT-yellow" alt="MIT License" />
-</p>
-
-<p align="center">
-  <a href="https://github.com/tombelieber/gomoku">Star on GitHub</a> · <a href="https://open-gomoku.pages.dev">open-gomoku.pages.dev</a> · MIT License · Made by <a href="https://github.com/tombelieber">Tom Tang</a>
+  <a href="./LICENSE">MIT</a> &mdash; <a href="https://open-gomoku.pages.dev">open-gomoku.pages.dev</a> &middot; Built by Tom Tang (<a href="https://x.com/Tangwingho">X <code>@Tangwingho</code></a> &middot; <a href="https://www.threads.com/@tomtang3.ai">Threads <code>@tomtang3.ai</code></a> &middot; <a href="https://github.com/tombelieber">GitHub <code>@tombelieber</code></a>)
 </p>
