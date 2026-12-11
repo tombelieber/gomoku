@@ -30,13 +30,16 @@
 </p>
 
 <div align="center">
-
-https://github.com/user-attachments/assets/432a75ab-832d-4c30-bd60-d53037197331
-
+  <a href="https://github.com/tombelieber/gomoku/releases/download/v1.5.10/gomoku-promo.mp4">
+    <img src="./docs/assets/demo-reel.gif" alt="Gomoku Rust + WebAssembly AI live gameplay demo" width="820" />
+  </a>
 </div>
 
 <p align="center">
-  Free. No signup. No download. Just play.
+  <b>Free. No signup. No download. Just play.</b> &middot;
+  <a href="https://github.com/tombelieber/gomoku/releases/download/v1.5.10/gomoku-promo.mp4">Watch full 1080p MP4 with sound</a> &middot;
+  <a href="./docs/assets/preview-strip.png">4-panel reel</a> &middot;
+  <a href="./docs/assets/CREDITS.md">Audio credits</a>
 </p>
 
 ---
