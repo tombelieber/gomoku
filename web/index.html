@@ -1,15 +1,54 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="touch-action: manipulation; touch-action: pan-x pan-y">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#F5E6C8" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Gomoku" />
+    <meta name="description" content="Play Gomoku (五子棋) against a fast Rust + WASM AI — offline, free, in 11 languages." />
+    <link rel="canonical" href="https://open-gomoku.pages.dev/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GOMOKU — 五子棋" />
+    <meta property="og:title" content="GOMOKU — 五子棋" />
+    <meta property="og:description" content="Play five-in-a-row against a fast Rust + WASM AI — offline, free, in 11 languages." />
+    <meta property="og:url" content="https://open-gomoku.pages.dev/" />
+    <meta property="og:image" content="https://open-gomoku.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="GOMOKU — 五子棋 15×15 wooden board with black and white stones, powered by a Rust + WASM AI" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Tangwingho" />
+    <meta name="twitter:creator" content="@Tangwingho" />
+    <meta name="twitter:title" content="GOMOKU — 五子棋" />
+    <meta name="twitter:description" content="Play five-in-a-row against a fast Rust + WASM AI — offline, free, in 11 languages." />
+    <meta name="twitter:image" content="https://open-gomoku.pages.dev/og-image.png" />
+
+    <link rel="icon" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
-    <title>五子棋</title>
+    <title>GOMOKU — 五子棋</title>
+
+    <!-- Zero-flash theme boot -->
+    <script>
+      (() => {
+        try {
+          const pref = localStorage.getItem('gomoku-theme');
+          const dark = pref === 'dark' || (pref !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+          const theme = dark ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#14100C' : '#F5E6C8');
+        } catch {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

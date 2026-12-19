@@ -6,7 +6,31 @@ type BeforeInstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
+export type InstallPlatform = "ios" | "mac" | "desktop" | "android" | "inApp";
+
 const DISMISSED_KEY = "pwa-install-dismissed";
+
+export function isStandaloneInstalled(): boolean {
+  if (typeof window === "undefined") return false;
+  return (
+    window.matchMedia("(display-mode: standalone)").matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true
+  );
+}
+
+export function detectInstallPlatform(): InstallPlatform {
+  if (typeof navigator === "undefined") return "desktop";
+  const ua = navigator.userAgent;
+  if (/Instagram|FBAN|FBAV|Line\//i.test(ua)) return "inApp";
+  if (/Android/i.test(ua)) return "android";
+  if (
+    /iPad|iPhone|iPod/i.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+  ) {
+    return "ios";
+  }
+  return /Macintosh.*Safari/i.test(ua) && !/Chrome|Chromium|Edg/i.test(ua) ? "mac" : "desktop";
+}
 
 interface PWAState {
   installPrompt: BeforeInstallPromptEvent | null;
@@ -15,6 +39,7 @@ interface PWAState {
   isIOS: boolean;
   isInstalled: boolean;
   showIOSGuide: boolean;
+  isInstalling: boolean;
   promptInstall: () => Promise<void>;
   updateApp: () => void;
   dismiss: () => void;
@@ -24,23 +49,24 @@ interface PWAState {
 export const usePWA = create<PWAState>((set, get) => ({
   installPrompt: null,
   needsUpdate: false,
-  dismissed: localStorage.getItem(DISMISSED_KEY) === "1",
-  isIOS:
-    typeof navigator !== "undefined" &&
-    (/iPad|iPhone|iPod/.test(navigator.userAgent) ||
-      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)),
-  isInstalled:
-    typeof window !== "undefined" &&
-    window.matchMedia("(display-mode: standalone)").matches,
+  dismissed: typeof localStorage !== "undefined" && localStorage.getItem(DISMISSED_KEY) === "1",
+  isIOS: detectInstallPlatform() === "ios",
+  isInstalled: isStandaloneInstalled(),
   showIOSGuide: false,
+  isInstalling: false,
 
   promptInstall: async () => {
-    const { installPrompt } = get();
-    if (!installPrompt) return;
-    await installPrompt.prompt();
-    const { outcome } = await installPrompt.userChoice;
-    if (outcome === "accepted") {
-      set({ installPrompt: null, isInstalled: true });
+    const { installPrompt, isInstalling } = get();
+    if (!installPrompt || isInstalling) return;
+    set({ isInstalling: true });
+    try {
+      await installPrompt.prompt();
+      const { outcome } = await installPrompt.userChoice;
+      if (outcome === "accepted") {
+        set({ installPrompt: null, isInstalled: true });
+      }
+    } finally {
+      set({ isInstalling: false });
     }
   },
 
@@ -50,13 +76,16 @@ export const usePWA = create<PWAState>((set, get) => ({
 
   dismiss: () => {
     set({ dismissed: true });
-    localStorage.setItem(DISMISSED_KEY, "1");
+    try {
+      localStorage.setItem(DISMISSED_KEY, "1");
+    } catch {
+      // Ignore storage errors.
+    }
   },
 
   setShowIOSGuide: (show: boolean) => set({ showIOSGuide: show }),
 }));
 
-// Module-level initialization (runs once on import)
 let _updateSW: ((reloadPage?: boolean) => Promise<void>) | null = null;
 
 _updateSW = registerSW({
@@ -71,7 +100,6 @@ window.addEventListener("beforeinstallprompt", (e) => {
   usePWA.setState({ installPrompt: e as BeforeInstallPromptEvent });
 });
 
-// Detect when app gets installed
 window.addEventListener("appinstalled", () => {
   usePWA.setState({ installPrompt: null, isInstalled: true });
 });

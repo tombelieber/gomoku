@@ -22,6 +22,7 @@ export interface Translation {
       undo: string;
       newGame: string;
       start: string;
+      moveCount: string;
     };
     ai: {
       thinking: string;
@@ -74,6 +75,10 @@ export interface Translation {
     playAs: string;
     playFirst: string;
     playSecond: string;
+    theme: string;
+    themeAuto: string;
+    themeLight: string;
+    themeDark: string;
   };
   pwa: {
     installTitle: string;
@@ -83,11 +88,43 @@ export interface Translation {
     updateAction: string;
     dismiss: string;
     installed: string;
+    installedNote: string;
     iosStep1: string;
     iosStep2: string;
     iosHomeScreen: string;
     iosStep3: string;
     iosAdd: string;
+    macGuide: string;
+    macStep1: string;
+    macFile: string;
+    macStep2: string;
+    macDock: string;
+    macStep3: string;
+    desktopGuide: string;
+    desktopStep1: string;
+    desktopIcon: string;
+    desktopStep2: string;
+    desktopAction: string;
+    desktopStep3: string;
+    androidGuide: string;
+    androidStep1: string;
+    androidStep2: string;
+    androidAction: string;
+    androidStep3: string;
+    confirmAction: string;
+    inAppGuide: string;
+    inAppStep1: string;
+    inAppOpen: string;
+    inAppStep2: string;
+    inAppBrowsers: string;
+    inAppStep3: string;
+    deviceLabel: string;
+    inAppBrowser: string;
+    copyLink: string;
+    linkCopied: string;
+    shareLink: string;
+    sharedDone: string;
+    close: string;
   };
 }
 

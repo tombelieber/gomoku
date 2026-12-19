@@ -1,9 +1,6 @@
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useI18n } from "@/i18n/store";
-import { SUPPORTED_LOCALES, LOCALE_LABELS } from "@/i18n/types";
-
-const FONT =
-  "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif";
+import { LOCALE_LABELS, SUPPORTED_LOCALES } from "@/i18n/types";
 
 export function LanguageSwitcher() {
   const { locale, setLocale } = useI18n();
@@ -23,27 +20,24 @@ export function LanguageSwitcher() {
 
   return (
     <div ref={ref} style={{ position: "relative", width: "100%" }}>
-      {/* Trigger */}
       <button
+        type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label="Language"
         aria-expanded={open}
         data-testid="language-selector"
         style={{
           width: "100%",
-          fontFamily: FONT,
+          fontFamily: "var(--ui-font)",
           fontSize: "1rem",
-          padding: "10px 16px",
-          paddingRight: 32,
+          padding: "10px 36px 10px 14px",
           borderRadius: 10,
-          border: "1px solid rgba(139,69,19,0.15)",
-          background: "rgba(139,69,19,0.04)",
-          color: "var(--ink-light)",
+          border: "1px solid var(--glass-border)",
+          background: "var(--surface-control)",
+          color: "var(--ink)",
           cursor: "pointer",
-          outline: "none",
           textAlign: "left",
           position: "relative",
-          transition: "border-color 0.2s, background 0.2s",
         }}
       >
         {LOCALE_LABELS[locale]}
@@ -55,18 +49,17 @@ export function LanguageSwitcher() {
             transform: `translateY(-50%) rotate(${open ? "180deg" : "0"})`,
             transition: "transform 0.2s",
           }}
-          width="10"
-          height="10"
+          width="12"
+          height="12"
           viewBox="0 0 8 8"
           fill="none"
-          stroke="#8B4513"
+          stroke="var(--accent)"
           strokeWidth="1.5"
         >
           <path d="M0 2l4 4 4-4" />
         </svg>
       </button>
 
-      {/* Dropdown */}
       {open && (
         <div
           style={{
@@ -74,13 +67,13 @@ export function LanguageSwitcher() {
             bottom: "calc(100% + 4px)",
             left: 0,
             right: 0,
-            background: "var(--paper)",
-            border: "1px solid rgba(139,69,19,0.15)",
-            borderRadius: 10,
-            boxShadow: "0 -4px 20px rgba(0,0,0,0.1)",
+            background: "var(--paper-elevated)",
+            border: "1px solid var(--glass-border)",
+            borderRadius: 12,
+            boxShadow: "var(--shadow-card)",
             maxHeight: 220,
             overflowY: "auto",
-            zIndex: 10,
+            zIndex: 20,
             padding: "4px 0",
           }}
         >
@@ -89,6 +82,7 @@ export function LanguageSwitcher() {
             return (
               <button
                 key={loc}
+                type="button"
                 onClick={() => {
                   setLocale(loc);
                   close();
@@ -98,25 +92,15 @@ export function LanguageSwitcher() {
                   alignItems: "center",
                   justifyContent: "space-between",
                   width: "100%",
-                  fontFamily: FONT,
-                  fontSize: "1rem",
-                  padding: "10px 16px",
+                  fontFamily: "var(--ui-font)",
+                  fontSize: "0.95rem",
+                  padding: "10px 14px",
                   border: "none",
-                  background: isActive ? "rgba(139,69,19,0.08)" : "transparent",
+                  background: isActive ? "var(--accent-soft)" : "transparent",
                   color: isActive ? "var(--ink)" : "var(--ink-light)",
-                  fontWeight: isActive ? 600 : 400,
+                  fontWeight: isActive ? 650 : 400,
                   cursor: "pointer",
                   textAlign: "left",
-                  transition: "background 0.15s",
-                }}
-                onMouseEnter={(e) => {
-                  if (!isActive)
-                    e.currentTarget.style.background = "rgba(139,69,19,0.05)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = isActive
-                    ? "rgba(139,69,19,0.08)"
-                    : "transparent";
                 }}
               >
                 <span>{LOCALE_LABELS[loc]}</span>

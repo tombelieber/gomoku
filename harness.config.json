@@ -1,0 +1,34 @@
+{
+  "name": "open-gomoku",
+  "sourceRoots": ["web/src", "scripts"],
+  "excludeDirs": [
+    "node_modules",
+    ".git",
+    "dist",
+    "target",
+    "web/dist",
+    "web/src/wasm",
+    "tools/harness",
+    "assets"
+  ],
+  "webCssDirs": ["web/src"],
+  "motionCss": "web/src/index.css",
+  "maxLines": 600,
+  "disallowCloudCi": true,
+  "cycles": { "enabled": false },
+  "pwaSocialMeta": {
+    "enabled": true,
+    "htmlFiles": ["web/index.html"]
+  },
+  "integrity": {
+    "enabled": true
+  },
+  "privacy": {
+    "enabled": true,
+    "allowedEmailDomains": ["tomtang3.ai"]
+  },
+  "commands": {
+    "fast": "node tools/harness/bin/tom-harness.mts lint",
+    "typecheck": "cd web && bun run typecheck"
+  }
+}

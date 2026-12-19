@@ -26,19 +26,24 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["icon.svg", "icon-192.png", "icon-512.png", "screenshot-1.png", "screenshot-2.png"],
       manifest: {
+        id: "/",
         name: "GOMOKU — 五子棋",
         short_name: "Gomoku",
-        description: "Play Gomoku against an unbeatable AI — offline, free, in 11 languages",
+        description: "Play Gomoku against a fast Rust + WASM AI — offline, free, in 11 languages.",
+        lang: "en",
+        categories: ["games", "board"],
         theme_color: "#F5E6C8",
         background_color: "#F5E6C8",
         display: "standalone",
         orientation: "portrait",
         start_url: "/",
+        scope: "/",
         icons: [
           {
             src: "icon-192.png",
             sizes: "192x192",
             type: "image/png",
+            purpose: "any",
           },
           {
             src: "icon-512.png",
@@ -66,6 +71,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,png,svg,woff2,wasm}"],
+        // Keep social preview card out of Service Worker install precache.
+        globIgnores: ["**/og-image.png", "og-image.png"],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
